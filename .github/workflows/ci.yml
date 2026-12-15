@@ -7,25 +7,5 @@ on:
     branches: [main]
 
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile || bun install
-
-      - name: Typecheck (lint)
-        run: make lint
-
-      - name: Run unit & integration tests
-        run: make test
-
-      - name: Build production bundle
-        run: make build
+  ci:
+    uses: jmjlabs/.github/.github/workflows/ci-ts-bun.yaml@main
