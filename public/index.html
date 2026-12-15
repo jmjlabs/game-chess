@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game-chess | @jmjlabs FIDE Ruleset & Alpha-Beta Search Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>game-chess</h1>
+      </div>
+      <div class="controls">
+        <label class="control-group">
+          <span>Opponent</span>
+          <select id="mode-select" aria-label="Opponent Mode">
+            <option value="ai" selected>1P vs Alpha-Beta AI (Black)</option>
+            <option value="pass">2P Local Pass &amp; Play</option>
+          </select>
+        </label>
+        <label class="control-group" id="depth-wrap">
+          <span>Depth</span>
+          <select id="depth-select" aria-label="Search Depth">
+            <option value="2">Depth 2 (Fast)</option>
+            <option value="3" selected>Depth 3 (Balanced)</option>
+            <option value="4">Depth 4 (Tactical)</option>
+          </select>
+        </label>
+        <button id="flip-btn" type="button" class="btn">Flip Board</button>
+        <button id="undo-btn" type="button" class="btn">Undo</button>
+        <button id="reset-btn" type="button" class="btn btn-primary">New Match</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="stage-wrap">
+        <canvas id="chess-canvas" width="560" height="560" aria-label="Chess Board"></canvas>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-label">MATCH STATUS</div>
+          <div class="status-text" id="status-text">White to move</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">PROMOTION PIECE</div>
+          <div class="promo-row" id="promo-selector">
+            <button type="button" data-piece="q" class="btn promo-btn btn-active">Queen</button>
+            <button type="button" data-piece="r" class="btn promo-btn">Rook</button>
+            <button type="button" data-piece="b" class="btn promo-btn">Bishop</button>
+            <button type="button" data-piece="n" class="btn promo-btn">Knight</button>
+          </div>
+        </div>
+
+        <div class="panel history-panel">
+          <div class="panel-label">MOVE LOG (SAN)</div>
+          <ol id="move-list" class="move-list"></ol>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">FEN SERIALIZATION</div>
+          <input id="fen-input" type="text" class="fen-box" readonly aria-label="Current FEN" />
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

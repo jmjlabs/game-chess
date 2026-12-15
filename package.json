@@ -1,0 +1,16 @@
+{
+  "name": "@jmjlabs/game-chess",
+  "version": "1.0.0",
+  "description": "FIDE-compliant HTML5 Canvas Chess engine & AI workbench featuring full legal move generation, FEN serialization, SAN move notation, and Alpha-Beta Pruning Minimax search with piece-square evaluation.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
